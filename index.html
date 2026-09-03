@@ -476,7 +476,7 @@
   /* ---------- Projects ---------- */
   .project-grid{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 26px;
   }
   .project-card{
@@ -520,6 +520,26 @@
     background: var(--blue);
     border-radius: 1px;
     transform: rotate(45deg);
+  }
+  .project-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--blue-2);
+    border: 1px solid var(--border-strong);
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .project-link:hover{
+    background: linear-gradient(90deg, var(--blue), var(--blue-2));
+    color: #04070f;
+    box-shadow: var(--glow);
   }
 
   /* ---------- Contact / footer ---------- */
@@ -732,14 +752,24 @@
     </div>
     <div class="project-card reveal">
       <div class="project-num mono">PROJECT / 02</div>
-      <h3>Calculator App</h3>
-      <div class="project-stack">Python · Agentic AI</div>
+      <h3>Coder Buddy</h3>
+      <div class="project-stack">Python · Streamlit · LangGraph · Groq LLM</div>
       <ul>
-        <li>Developed a simple and user-friendly calculator application using Python.</li>
-        <li>Implemented basic arithmetic operations: addition, subtraction, multiplication, division.</li>
-        <li>Designed the application to handle user inputs and display results accurately.</li>
-        <li>Applied core Python concepts: functions, conditional statements, and user input handling.</li>
+        <li>Built an AI coding agent using LangGraph and Groq LLM to autonomously generate multi-file web projects, wrapped in a multi-page Streamlit app.</li>
+        <li>Designed a multi-page interface with authentication, a live dashboard, file explorer, and AI chat, under a custom UI design system.</li>
+        <li>Implemented secure, runtime-only Groq API key handling with zero hardcoded secrets in the codebase.</li>
       </ul>
+      <a class="project-link" href="https://coder-buddy-opwymuw6py4y4ndeadc9yg.streamlit.app/" target="_blank" rel="noopener">🔗 Live Demo</a>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num mono">PROJECT / 03</div>
+      <h3>Cold Email Generator</h3>
+      <div class="project-stack">Python · LangChain · RAG · ChromaDB · Groq</div>
+      <ul>
+        <li>Built a RAG pipeline using Groq LLM and LangChain to scrape job postings and extract structured role/skills/industry data.</li>
+        <li>Generated personalized cold emails by matching job data against a ChromaDB-embedded portfolio, via a configurable Streamlit UI with secure runtime API key handling.</li>
+      </ul>
+      <a class="project-link" href="https://ce-generator-flpspims7k4yh3ppehnalv.streamlit.app/" target="_blank" rel="noopener">🔗 Live Demo</a>
     </div>
   </div>
 </section>
